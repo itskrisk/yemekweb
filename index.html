@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwiftBite — Fast. Fresh. Friendly.</title>
+  <meta name="description" content="Order delicious fast food quickly and easily. Minimal, fast, and delightful." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <a href="#menu" class="skip-link">Skip to menu</a>
+  <!-- Header -->
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="SwiftBite Home">
+      <img src="/assets/logo.svg" alt="SwiftBite logo" width="28" height="28" />
+      <span>SwiftBite</span>
+    </a>
+    <nav class="nav">
+      <a href="#menu" class="nav-link">Menu</a>
+      <a href="#deals" class="nav-link">Deals</a>
+      <a href="#about" class="nav-link">About</a>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+        <span class="icon">🌙</span>
+      </button>
+      <button id="cartButton" class="cart-btn" aria-haspopup="dialog" aria-controls="cartDrawer" aria-expanded="false">
+        <span class="icon">🛒</span>
+        <span id="cartCount" class="badge" aria-label="Items in cart">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>Fast food, made elegantly simple.</h1>
+      <p>Order crowd-favorite burgers, fries, and shakes in seconds. Fresh, fast, and friendly.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn primary">Order now</a>
+        <a href="#deals" class="btn ghost">View deals</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"></div>
+  </section>
+
+  <!-- Category Filters -->
+  <section class="filters" aria-label="Menu filters">
+    <div class="filters-inner">
+      <button class="chip active" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="burgers" aria-pressed="false">Burgers</button>
+      <button class="chip" data-filter="sides" aria-pressed="false">Sides</button>
+      <button class="chip" data-filter="drinks" aria-pressed="false">Drinks</button>
+      <button class="chip" data-filter="desserts" aria-pressed="false">Desserts</button>
+      <div class="spacer"></div>
+      <div class="search">
+        <span class="icon">🔎</span>
+        <input id="searchInput" type="search" placeholder="Search menu" aria-label="Search menu" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Grid -->
+  <main id="menu" class="menu-grid" aria-live="polite" tabindex="-1">
+    <!-- Cards injected by JS -->
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="drawer-backdrop" data-close></div>
+    <div class="drawer-panel">
+      <header class="drawer-header">
+        <h2 id="cartTitle">Your Order</h2>
+        <button class="icon-btn" data-close aria-label="Close cart">✕</button>
+      </header>
+      <div id="cartItems" class="drawer-body empty">
+        <p class="muted">Your cart is empty.</p>
+      </div>
+      <footer class="drawer-footer">
+        <div class="totals">
+          <span class="muted">Subtotal</span>
+          <strong id="cartSubtotal">$0.00</strong>
+        </div>
+        <button id="checkoutBtn" class="btn primary" disabled>Checkout</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <aside id="checkoutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <header class="modal-header">
+        <h2 id="checkoutTitle">Checkout</h2>
+        <button class="icon-btn" data-close aria-label="Close">✕</button>
+      </header>
+      <form id="checkoutForm" class="modal-body">
+        <label>
+          <span>Name</span>
+          <input name="name" required placeholder="Jane Doe" />
+        </label>
+        <label>
+          <span>Phone</span>
+          <input name="phone" required placeholder="(555) 123-4567" />
+        </label>
+        <label>
+          <span>Pickup time</span>
+          <select name="time" required>
+            <option value="ASAP">ASAP (10–15 mins)</option>
+            <option>In 30 minutes</option>
+            <option>In 1 hour</option>
+          </select>
+        </label>
+        <label>
+          <span>Notes</span>
+          <textarea name="notes" rows="3" placeholder="No pickles, extra napkins…"></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn ghost" data-close>Cancel</button>
+          <button type="submit" class="btn primary">Confirm order</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+
+  <script src="/script.js" type="module"></script>
+</body>
+</html>
